@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08091b">
+  <title>Samira AI — Create with Imagination</title>
+  <style>
+    :root{--bg:#07091b;--panel:#11132d;--line:#393568;--purple:#9b35ff;--blue:#386bff;--muted:#c3c0dc}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 75% 20%,#201052 0,transparent 34%),radial-gradient(ellipse at 8% 70%,#111c50 0,transparent 30%),var(--bg);color:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif}
+    a{color:inherit;text-decoration:none}
+    .topbar{height:76px;padding:0 clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29234f;background:#08091bd9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+    .brand{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-1px}.brand b{color:#b34bff}.spark{color:#58d8ff;margin-right:8px}
+    nav{display:flex;gap:clamp(12px,3vw,34px);align-items:center;color:#e4e0f5;font-weight:600}
+    nav a:hover{color:#c78bff}.nav-cta,.primary{background:linear-gradient(100deg,var(--blue),var(--purple));border:0;color:#fff;border-radius:14px;padding:13px 20px;font-weight:700;cursor:pointer;box-shadow:0 8px 28px #7435ff55}
+    .hero{max-width:1280px;margin:auto;padding:60px clamp(20px,5vw,70px) 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:center;min-height:430px}
+    .eyebrow{display:inline-block;border:1px solid #bb65ff;border-radius:30px;padding:9px 15px;color:#f1d9ff;background:#541b7d66;font-weight:700}
+    h1{font-size:clamp(42px,6.4vw,78px);line-height:.99;letter-spacing:-3px;margin:20px 0}.gradient{background:linear-gradient(90deg,#6492ff,#c14cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{font-size:clamp(17px,2vw,22px);line-height:1.55;color:#d1cde6;max-width:520px}.motto{color:#e6d9ff!important;font-weight:700}
+    .art{height:350px;position:relative;display:grid;place-items:center;overflow:hidden}
+    .orb{width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb7ef,#a33cff 35%,#2528a7 72%);box-shadow:0 0 70px #8d38ff88;position:absolute}
+    .orb:before{content:"✦";position:absolute;font-size:100px;color:#fff7;left:80px;top:65px}
+    .orbit{position:absolute;width:390px;height:125px;border:4px solid #a747ff;border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 22px #9c38ff}
+    .float{position:absolute;padding:18px;border:1px solid #8d7bff;border-radius:18px;background:#11153ddd;box-shadow:0 0 24px #6347ff77;font-size:35px}
+    .f1{top:28px;left:8%}.f2{right:4%;top:65px}.f3{right:10%;bottom:28px}
+    .studio{max-width:1280px;margin:0 auto;padding:0 clamp(15px,4vw,45px)}
+    .panel{border:1px solid #8052e9;border-radius:25px;padding:22px;background:linear-gradient(145deg,#171638ed,#0e1028f2);box-shadow:0 15px 55px #0006}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    h2{margin:0;font-size:25px}.tabs{display:flex;gap:10px}.tab{border:1px solid #393568;background:#1a1b3d;color:#ddd;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}.tab.active{background:linear-gradient(100deg,#4169ff,#a52cff);color:white;border-color:transparent}
+    .workspace{display:grid;grid-template-columns:1.2fr .75fr 1.2fr;gap:20px;margin-top:22px;align-items:start}
+    label{display:block;font-weight:700;margin:0 0 10px;color:#f2efff}
+    textarea,select{width:100%;border:1px solid #494575;background:#0a0c22;color:#fff;border-radius:12px;padding:15px;font:inherit;outline:none}
+    textarea{min-height:145px;resize:vertical}textarea:focus,select:focus{border-color:#a65cff;box-shadow:0 0 0 3px #9b35ff22}
+    .field{margin-bottom:17px}.generate{width:100%;padding:16px;font-size:17px;margin-bottom:17px}.preview{min-height:145px;border:1px dashed #7565b5;border-radius:15px;display:grid;place-items:center;text-align:center;color:#c4bfdc;padding:20px;background:#0a0c1d}
+    .preview .icon{font-size:38px;display:block;margin-bottom:8px}
+    .features{max-width:1120px;margin:25px auto 35px;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.feature{display:flex;gap:12px;align-items:center;color:#ddd}.bubble{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#5621a7,#222e85);font-size:24px}
+    .feature strong{display:block;color:#fff;margin-bottom:5px}.feature small{color:#aaa}
+    footer{text-align:center;border-top:1px solid #29234f;padding:22px;color:#aaa}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:45px;min-height:auto}.art{height:230px}.orb{width:190px;height:190px}.orbit{width:290px;height:90px}.workspace{grid-template-columns:1fr 1fr}.prompt-field{grid-column:1/-1}.output-field{grid-column:1/-1}.features{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.topbar{height:auto;min-height:66px;gap:10px}.brand{font-size:21px}nav{gap:10px;font-size:13px}nav a:nth-child(3){display:none}.nav-cta{padding:10px 12px}.hero{padding-top:35px}h1{letter-spacing:-1.5px}.art{height:190px}.panel{padding:15px}.workspace{grid-template-columns:1fr}.prompt-field,.output-field{grid-column:auto}.features{grid-template-columns:1fr 1fr;gap:14px}.feature{font-size:13px}.bubble{width:40px;height:40px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="spark">✦</span>Samira <b>AI</b></a>
+    <nav>
+      <a href="#">Home</a><a href="#create">✦ Create</a><a href="#about">About</a>
+      <a class="nav-cta" href="#create">Get Started →</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">✨ AI Image &amp; Video Generator</span>
+      <h1>Create with<br><span class="gradient">Samira AI</span></h1>
+      <p>Turn your imagination into amazing images and videos.</p>
+      <p class="motto">💜 Create&nbsp; • &nbsp;Imagine&nbsp; • &nbsp;Inspire 💜</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="orb"></div><div class="orbit"></div>
+      <div class="float f1">🌅</div><div class="float f2">🖼️</div><div class="float f3">🎬</div>
+    </div>
+  </section>
+
+  <main class="studio" id="create">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>✨ AI Studio</h2>
+        <div class="tabs">
+          <button class="tab active" id="imageTab" type="button" onclick="chooseMode('image')">▧ Image</button>
+          <button class="tab" id="videoTab" type="button" onclick="chooseMode('video')">▶ Video</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="field prompt-field">
+          <label for="prompt">✨ Describe your imagination</label>
+          <textarea id="prompt" placeholder="Describe what you want to create..."></textarea>
+        </div>
+        <div>
+          <div class="field">
+            <label for="style">🎨 Choose Style</label>
+            <select id="style"><option>Realistic</option><option>Anime</option><option>3D Art</option><option>Digital Art</option><option>Cinematic</option><option>Fantasy</option></select>
+          </div>
+          <div class="field">
+            <label for="quality">💎 Quality</label>
+            <select id="quality"><option>Standard</option><option>High Quality</option></select>
+          </div>
+        </div>
+        <div class="output-field">
+          <button class="primary generate" type="button" onclick="generateContent()">✨ Generate with Samira AI →</button>
+          <div class="preview" id="preview"><div><span class="icon">▧</span>Your generated image or video<br>will appear here.</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="features" id="about">
+    <div class="feature"><span class="bubble">⚡</span><div><strong>Super Fast</strong><small>Quick creative workflow</small></div></div>
+    <div class="feature"><span class="bubble">🛡️</span><div><strong>Easy to Use</strong><small>Simple and friendly</small></div></div>
+    <div class="feature"><span class="bubble">⭐</span><div><strong>Creative Styles</strong><small>Bring ideas to life</small></div></div>
+    <div class="feature"><span class="bubble">💜</span><div><strong>Made with Love</strong><small>By Samira AI</small></div></div>
+  </section>
+  <footer>© 2026 Samira AI. All rights reserved. 💜</footer>
+
+  <script>
+    let mode = "image";
+    function chooseMode(type) {
+      mode = type;
+      document.getElementById("imageTab").classList.toggle("active", type === "image");
+      document.getElementById("videoTab").classList.toggle("active", type === "video");
+      document.getElementById("preview").innerHTML = '<div><span class="icon">' + (type === "image" ? "▧" : "▶") + '</span>Your generated ' + type + '<br>will appear here.</div>';
+    }
+    function generateContent() {
+      const prompt = document.getElementById("prompt").value.trim();
+      if (!prompt) { alert("Please describe your idea first!"); return; }
+      document.getElementById("preview").textContent = "Your " + mode + " prompt is ready. To generate real " + mode + "s, an AI generation API must be connected.";
+    }
+  </script>
+</body>
+                                                                                                                           </html>
